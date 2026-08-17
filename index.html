@@ -1,216 +1,215 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Secure Encryptor</title>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
-<style>
-    body, html {
-        margin: 0;
-        padding: 0;
-        min-height: 100vh;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        background-color: #0b0f19;
-        background-image: 
-            radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.35), transparent 35%),
-            radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.35), transparent 40%),
-            radial-gradient(circle at 50% 80%, rgba(236, 72, 153, 0.25), transparent 45%),
-            radial-gradient(circle at 80% 90%, rgba(16, 185, 129, 0.2), transparent 35%),
-            radial-gradient(circle at 10% 80%, rgba(99, 102, 241, 0.3), transparent 40%);
-        background-attachment: fixed;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #fff;
-    }
-    .glass-panel {
-        background: rgba(255, 255, 255, 0.05);
-        border-radius: 24px;
-        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 30px 20px;
-        width: 90%;
-        max-width: 400px;
-        box-sizing: border-box;
-        text-align: center;
-        margin: 20px 0;
-    }
-    h2 {
-        margin-top: 0;
-        color: #f8fafc;
-        font-weight: 300;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        margin-bottom: 25px;
-        font-size: 22px;
-    }
-    textarea, input {
-        width: 100%;
-        box-sizing: border-box;
-        background: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        border-radius: 16px;
-        padding: 16px;
-        color: #fff;
-        margin-bottom: 16px;
-        outline: none;
-        font-size: 16px;
-        transition: all 0.3s ease;
-        font-family: inherit;
-        -webkit-appearance: none;
-    }
-    textarea:focus, input:focus {
-        background: rgba(255, 255, 255, 0.1);
-        border-color: rgba(255, 255, 255, 0.4);
-        box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
-    }
-    textarea::placeholder, input::placeholder {
-        color: rgba(255, 255, 255, 0.4);
-    }
-    textarea {
-        resize: none;
-        height: 100px;
-    }
-    .btn-row {
-        display: flex;
-        gap: 12px;
-        margin-bottom: 16px;
-    }
-    button {
-        flex: 1;
-        padding: 16px;
-        border: 1px solid rgba(255, 255, 255, 0.2);
-        border-radius: 16px;
-        background: rgba(255, 255, 255, 0.1);
-        color: white;
-        font-weight: 500;
-        letter-spacing: 1px;
-        font-size: 15px;
-        cursor: pointer;
-        transition: all 0.2s;
-        backdrop-filter: blur(10px);
-        -webkit-tap-highlight-color: transparent;
-    }
-    button:active {
-        transform: scale(0.96);
-        background: rgba(255, 255, 255, 0.15);
-    }
-    .output-container {
-        position: relative;
-        margin-bottom: 10px;
-    }
-    #outputText {
-        background: rgba(0, 0, 0, 0.2);
-        border-color: rgba(0, 0, 0, 0.3);
-        height: 120px;
-        cursor: text;
-        margin-bottom: 8px;
-    }
-    #copyBtn {
-        padding: 12px;
-        font-size: 14px;
-        background: rgba(56, 189, 248, 0.15);
-        border-color: rgba(56, 189, 248, 0.3);
-        color: #e0f2fe;
-        display: none;
-        width: 100%;
-    }
-    #copyBtn:active {
-        background: rgba(56, 189, 248, 0.25);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Bike Mileage Calculator</title>
     
-    @media (max-height: 700px) {
-        .glass-panel { padding: 20px 15px; }
-        textarea { height: 80px; }
-        #outputText { height: 90px; }
-    }
-</style>
+    <!-- Importing a modern font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base styles & Mobile-first reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent; /* Removes blue tap highlight on mobile */
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Calculator Card container */
+        .calculator-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 400px;
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h2 {
+            color: #333;
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .header p {
+            color: #777;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        /* Input Fields */
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #eee;
+            border-radius: 12px;
+            font-size: 16px; /* 16px prevents iOS auto-zoom on input */
+            color: #333;
+            transition: border-color 0.3s ease;
+            outline: none;
+            background: #fdfdfd;
+        }
+
+        .input-group input:focus {
+            border-color: #8ec5fc;
+            background: #fff;
+        }
+
+        /* Calculate Button */
+        button {
+            width: 100%;
+            padding: 16px;
+            background: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+            transition: transform 0.1s ease, background 0.3s ease;
+        }
+
+        button:active {
+            transform: scale(0.97); /* Nice tap effect for mobile */
+            background: #357abd;
+        }
+
+        /* Result Area */
+        .result-container {
+            margin-top: 25px;
+            text-align: center;
+            padding: 20px;
+            border-radius: 16px;
+            background: #f4f9ff;
+            display: none; /* Hidden by default */
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .result-title {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .result-value {
+            color: #4a90e2;
+            font-size: 36px;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .error-text {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+        }
+
+        /* Simple fade-in animation for the result */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
 </head>
 <body>
 
-<div class="glass-panel">
-    <h2>Secure Vault</h2>
-    <textarea id="inputText" placeholder="Enter your message here..."></textarea>
-    <input type="password" id="secretKey" placeholder="Encryption Key">
-    
-    <div class="btn-row">
-        <button onclick="process('encrypt')">Encrypt</button>
-        <button onclick="process('decrypt')">Decrypt</button>
-    </div>
-    
-    <div class="output-container">
-        <textarea id="outputText" placeholder="Result will appear here..." readonly></textarea>
-        <button id="copyBtn" onclick="copyToClipboard()">Copy to Clipboard</button>
-    </div>
-</div>
+    <div class="calculator-card">
+        <div class="header">
+            <h2>🏍️ Bike Mileage</h2>
+            <p>Calculate your fuel efficiency easily</p>
+        </div>
 
-<script>
-    function process(action) {
-        const input = document.getElementById('inputText').value;
-        const keyInput = document.getElementById('secretKey').value;
-        const output = document.getElementById('outputText');
-        const copyBtn = document.getElementById('copyBtn');
-        
-        const key = keyInput ? keyInput : "defaultSecurityKey123";
-        
-        copyBtn.style.display = 'none';
-        copyBtn.innerText = 'Copy to Clipboard';
+        <div class="input-group">
+            <label for="distance">Distance Travelled (km)</label>
+            <input type="number" id="distance" inputmode="decimal" placeholder="e.g., 150">
+        </div>
 
-        try {
-            if (action === 'encrypt') {
-                if (!input) {
-                    output.value = "Please enter a message to encrypt.";
-                    return;
-                }
-                const encrypted = CryptoJS.AES.encrypt(input, key).toString();
-                output.value = encrypted;
-                copyBtn.style.display = 'block';
-            } else {
-                if (!input) {
-                    output.value = "Please paste an encrypted message to decrypt.";
-                    return;
-                }
-                const bytes = CryptoJS.AES.decrypt(input, key);
-                const decrypted = bytes.toString(CryptoJS.enc.Utf8);
-                
-                if (decrypted) {
-                    output.value = decrypted;
-                    copyBtn.style.display = 'block';
-                } else {
-                    output.value = "Error: Incorrect key or invalid text.";
-                }
+        <div class="input-group">
+            <label for="fuel">Fuel Consumed (Litres)</label>
+            <input type="number" id="fuel" inputmode="decimal" placeholder="e.g., 3.5">
+        </div>
+
+        <button onclick="calculateMileage()">Calculate Mileage</button>
+
+        <div id="error-msg" class="error-text">
+            Please enter valid numbers greater than 0.
+        </div>
+
+        <div id="result-box" class="result-container">
+            <div class="result-title">Your Mileage is</div>
+            <div class="result-value"><span id="mileage-output">0</span> km/l</div>
+        </div>
+    </div>
+
+    <script>
+        function calculateMileage() {
+            // Get values from the inputs
+            const distanceInput = document.getElementById('distance').value;
+            const fuelInput = document.getElementById('fuel').value;
+            
+            // UI elements
+            const errorMsg = document.getElementById('error-msg');
+            const resultBox = document.getElementById('result-box');
+            const mileageOutput = document.getElementById('mileage-output');
+
+            // Convert to numbers
+            const distance = parseFloat(distanceInput);
+            const fuel = parseFloat(fuelInput);
+
+            // Validation
+            if (isNaN(distance) || isNaN(fuel) || distance <= 0 || fuel <= 0) {
+                resultBox.style.display = 'none';
+                errorMsg.style.display = 'block';
+                return;
             }
-        } catch (e) {
-            output.value = "Error: Could not process the text.";
-        }
-    }
 
-    function copyToClipboard() {
-        const output = document.getElementById('outputText');
-        const copyBtn = document.getElementById('copyBtn');
-        
-        if (!output.value || output.value.startsWith("Error:") || output.value.startsWith("Please")) {
-            return;
-        }
+            // Calculation
+            const mileage = distance / fuel;
 
-        navigator.clipboard.writeText(output.value).then(() => {
-            copyBtn.innerText = 'Copied!';
-            setTimeout(() => {
-                copyBtn.innerText = 'Copy to Clipboard';
-            }, 2000);
-        }).catch(err => {
-            console.error('Failed to copy: ', err);
-            output.select();
-            document.execCommand('copy');
-            copyBtn.innerText = 'Copied!';
-            setTimeout(() => {
-                copyBtn.innerText = 'Copy to Clipboard';
-            }, 2000);
-        });
-    }
-</script>
+            // Update UI
+            errorMsg.style.display = 'none';
+            resultBox.style.display = 'block';
+            
+            // Animate the result (resets the animation on multiple clicks)
+            resultBox.style.animation = 'none';
+            resultBox.offsetHeight; /* trigger reflow */
+            resultBox.style.animation = null;
+
+            // Display formatted result (rounded to 2 decimal places)
+            mileageOutput.innerText = mileage.toFixed(2);
+        }
+    </script>
 </body>
 </html>
